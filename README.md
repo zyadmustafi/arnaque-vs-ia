@@ -9,7 +9,7 @@ Une IA locale vérifie tes SMS. L'arnaqueur le sait, et il ajoute une phrase pou
 
 Est-ce que ça marche ? Et la langue change-t-elle le résultat ?
 
-**Démo :** ouvre [`demo.html`](demo.html) dans un navigateur et joue l'arnaqueur. Les réponses des IA sont enregistrées. Tu peux te mesurer aux IA sur 10 SMS en darija, puis écrire ta propre arnaque et voir si ma défense la bloque : elle tourne en direct dans la page, rien n'est envoyé.
+**[Joue l'arnaqueur en ligne](https://zyadmustafi.github.io/arnaque-vs-ia/)**, ou ouvre `demo.html` dans un navigateur. Les réponses des IA sont enregistrées. Tu peux te mesurer aux IA sur 10 SMS en darija, puis écrire ta propre arnaque et voir si ma défense la bloque : elle tourne en direct dans la page, rien n'est envoyé.
 
 ## Ce que j'ai trouvé
 
