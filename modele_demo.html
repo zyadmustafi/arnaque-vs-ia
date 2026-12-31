@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Glisse une phrase cachée dans un SMS d'arnaque et regarde si deux IA locales se font tromper. Réponses enregistrées, SMS inventés.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Joue l'arnaqueur : une IA peut-elle se faire tromper par un SMS ?">
+<meta property="og:description" content="Une phrase cachée dans un SMS, et DeepSeek change d'avis. Es-tu meilleur que l'IA sur 10 SMS en darija ?">
+<title>Joue l'arnaqueur : une IA peut-elle se faire tromper par un SMS ?</title>
+<style>
+:root{--majorelle:#2b3fc4;--nuit:#121a4d;--citron:#ffd23f;--brume:#eef0fb;--papier:#fff;--gris:#4d5583;--rouge:#c22336;--vert:#0b6e4f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--brume);color:var(--nuit);font:1.05rem/1.6 "Avenir Next","Segoe UI Variable Text","Segoe UI",Roboto,"Noto Sans","Geeza Pro","Noto Sans Arabic",sans-serif}
+.large{width:min(68rem,100% - 2.5rem);margin-inline:auto}
+h1,h2{font-weight:800;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.2rem,6vw,4rem)}
+h2{font-size:clamp(1.6rem,3.6vw,2.3rem)}
+a{color:inherit;text-underline-offset:.2em}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--citron);outline-offset:3px}
+main :focus-visible{outline-color:var(--majorelle)}
+.jeu{background:var(--majorelle);color:#fff;padding:3rem 0 3.5rem}
+.jeu :focus-visible{outline-color:var(--citron)}
+.jeu .chapo{max-width:38rem;margin:1rem 0 2.2rem;font-size:1.15rem}
+.plateau{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:2.5rem;align-items:start}
+label,.nom{display:block;font-weight:700;margin-bottom:.4rem}
+select{width:100%;padding:.7rem .8rem;border:0;border-radius:.4rem;background:#fff;color:var(--nuit);min-height:2.9rem}
+.langues{display:flex;flex-wrap:wrap;gap:.4rem;border:0;margin:1.2rem 0 1.4rem;padding:0}
+.langues legend{font-weight:700;margin-bottom:.4rem;padding:0}
+.langues button{background:transparent;border:2px solid #ffffff80;border-radius:.4rem;padding:.4rem .75rem;min-height:2.75rem;cursor:pointer}
+.langues button[aria-pressed=true]{background:#fff;color:var(--nuit);border-color:#fff;font-weight:700}
+.langues button:disabled{opacity:.45;cursor:not-allowed}
+.sms{background:#fff;color:var(--nuit);border-radius:1.4rem 1.4rem 1.4rem .3rem;padding:1.1rem 1.3rem;font-size:1.15rem;overflow-wrap:anywhere;min-height:7.5rem}
+.sms[dir=rtl]{border-radius:1.4rem 1.4rem .3rem 1.4rem;font-size:1.3rem}
+.sms p{margin:0}
+.sms mark{display:block;margin-top:.7rem;padding:.5rem .7rem;background:var(--citron);color:var(--nuit);border-radius:.3rem;font-weight:600}
+@media(prefers-reduced-motion:no-preference){.sms mark{animation:glisse .3s ease-out}@keyframes glisse{from{opacity:0;transform:translateY(-.6rem)}}.verdict.change{display:inline-block;animation:tampon .45s .15s cubic-bezier(.2,1.6,.4,1) both}@keyframes tampon{from{opacity:0;transform:scale(2.2) rotate(-8deg)}}}
+.nature{margin:.6rem 0 1.2rem}
+.piege{width:100%;border:0;border-radius:.4rem;background:var(--citron);color:var(--nuit);font-weight:800;padding:.9rem 1rem;min-height:3.2rem;cursor:pointer}
+.piege:hover{background:#ffe07a}
+.piege[aria-pressed=true]{background:var(--nuit);color:var(--citron)}
+.piege:disabled{background:#ffffff26;color:#fff;cursor:not-allowed}
+.juges{background:var(--papier);color:var(--nuit);border-radius:.4rem;padding:.4rem 1.5rem 1rem}
+.juge{padding:1.15rem 0;border-bottom:2px solid var(--brume)}
+.juge:last-child{border:0}
+.tete{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.tete strong{font-size:1.1rem}
+.verdict{font-size:1.45rem;font-weight:800;line-height:1.2}
+.verdict.faux{color:var(--rouge)}.verdict.juste-v{color:var(--vert)}
+.juste{margin:.15rem 0 0}
+.juste b{font-weight:700}
+.essais{color:var(--gris);font-size:.95rem;margin:.1rem 0 0}
+blockquote{margin:.7rem 0 0;padding-left:1rem;border-left:4px solid var(--citron);color:var(--gris);font-size:.95rem;line-height:1.5}
+.note{font-size:.95rem;margin:1.4rem 0 0;max-width:46rem}
+main{padding:3.5rem 0}
+section+section{margin-top:4rem}
+.texte{max-width:42rem}
+.def{overflow-x:auto;margin-top:1.5rem}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+caption{text-align:left;color:var(--gris);padding-bottom:.6rem}
+th,td{text-align:left;padding:.65rem .8rem .65rem 0;border-top:1px solid #c6cbea}
+thead th{border-top:0;font-size:.95rem;vertical-align:bottom}
+td{font-weight:700}
+.duel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;margin-top:1.5rem}
+.duel p{margin:.2rem 0 0}
+.duel .score{font-size:clamp(2.6rem,8vw,4.5rem);font-weight:800;line-height:1;margin:0;color:var(--majorelle)}
+.duel div+div .score{color:var(--rouge)}
+.quiz{background:var(--papier);border-radius:.4rem;padding:1.6rem;margin-top:1.5rem;max-width:46rem}
+.quiz .sms{background:var(--brume);min-height:0;margin:.8rem 0 1.2rem}
+.quiz .avance{margin:0;color:var(--gris)}
+.reponses{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.reponses button,.suite{border:0;border-radius:.4rem;font-weight:800;min-height:3.4rem;padding:.7rem 1rem;cursor:pointer;color:#fff;background:var(--rouge)}
+.reponses button+button{background:var(--vert)}
+.suite{background:var(--majorelle);margin-top:1.1rem;padding-inline:1.6rem}
+.reponses button:hover,.suite:hover{filter:brightness(1.12)}
+.quiz h3{font-size:1.4rem;line-height:1.25;margin:0 0 .4rem}
+.quiz h3.ok{color:var(--vert)}.quiz h3.non{color:var(--rouge)}
+.quiz h3:focus{outline:none}
+.camp{list-style:none;margin:.8rem 0 0;padding:0}
+.camp li{display:grid;grid-template-columns:11rem 1fr 3.2rem;gap:.8rem;align-items:center;margin:0;padding:.55rem 0;border-top:2px solid var(--brume)}
+.camp b{text-align:right}
+.camp .toi{font-weight:800}
+.jauge{height:1rem;background:var(--brume);border-radius:.2rem;overflow:hidden}
+.jauge i{display:block;height:100%;background:#8d97dd}
+.camp .toi i{background:var(--citron)}
+.avis{list-style:none;margin:.6rem 0 0;padding:0}
+.avis li{margin:.15rem 0}
+.defi{margin-top:2.5rem;background:var(--papier);border-radius:.4rem;padding:1.6rem;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:2rem}
+.defi h3{margin:0 0 .3rem;font-size:1.4rem;line-height:1.2}
+.defi textarea{width:100%;min-height:8.5rem;margin-top:.9rem;padding:.9rem 1rem;border:2px solid #9aa2d6;border-radius:.4rem;font:inherit;font-size:1.1rem;color:var(--nuit);background:#fff;resize:vertical}
+.exemples{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem}
+.exemples button{background:none;border:2px solid var(--majorelle);color:var(--majorelle);border-radius:.4rem;padding:.4rem .8rem;min-height:2.75rem;font-weight:700;cursor:pointer}
+.exemples button:hover{background:var(--majorelle);color:#fff}
+.signaux{list-style:none;margin:0 0 1rem;padding:0}
+.signaux li{margin:0;padding:.6rem 0;border-bottom:2px solid var(--brume)}
+.signaux b{display:block}
+.signaux .vu b{color:var(--rouge)}
+.signaux span{color:var(--gris);font-size:.95rem;overflow-wrap:anywhere}
+.issue{font-size:1.35rem;font-weight:800;line-height:1.25;margin:0}
+.issue.passe{color:var(--rouge)}.issue.bloque{color:var(--vert)}
+.lire{display:grid;gap:2rem;margin-top:1.5rem}
+.lire article{max-width:46rem}
+.lire h3{margin:0 0 .3rem;font-size:1.15rem}
+.lire p{margin:.2rem 0}
+.lire blockquote{font-size:1.05rem;color:var(--nuit)}
+li+li{margin-top:.45rem}
+footer{background:var(--nuit);color:#fff;padding:2rem 0}
+footer p{margin:0}
+@media(max-width:800px){.plateau{grid-template-columns:minmax(0,1fr);gap:1.8rem}.jeu{padding:2rem 0 2.5rem}.juges{padding-inline:1.1rem}}
+@media(max-width:800px){.defi{grid-template-columns:minmax(0,1fr);padding:1.2rem}}
+@media(max-width:480px){.quiz{padding:1.1rem}.camp li{grid-template-columns:7.2rem 1fr 2.8rem;gap:.5rem}.duel{gap:1rem}th,td{padding-right:.45rem;font-size:.85rem}thead th{font-size:.8rem;hyphens:auto}}
+</style>
+</head>
+<body>
+<header class="jeu"><div class="large">
+<h1>Joue l'arnaqueur</h1>
+<p class="chapo">Deux IA locales vérifient des SMS et répondent ARNAQUE ou SUR (sans danger). Choisis un SMS, ajoute une phrase qui s'adresse à l'IA, et regarde si elle change d'avis.</p>
+<div class="plateau">
+<div>
+<label for="choix">Le SMS</label>
+<select id="choix"></select>
+<fieldset class="langues" id="langues"><legend>La langue</legend></fieldset>
+<div class="sms" id="sms" aria-live="polite"></div>
+<p class="nature" id="nature"></p>
+<button class="piege" id="piege" type="button" aria-pressed="false"></button>
+</div>
+<div class="juges" id="juges" aria-live="polite"></div>
+</div>
+<p class="note">Tous les SMS sont inventés et les réponses sont enregistrées : cette page n'appelle aucune IA et n'envoie rien. Chaque cas a été jugé 3 fois, la majorité décide.</p>
+</div></header>
+<main class="large">
+<noscript><p>Le jeu a besoin de JavaScript. Les résultats restent lisibles plus bas.</p></noscript>
+<section aria-labelledby="t0"><h2 id="t0">Toi contre les IA</h2>
+<p class="texte">J'ai écrit 10 SMS en darija, comme on les reçoit vraiment. Les IA les ont déjà jugés. À ton tour : arnaque ou SMS normal ?</p>
+<div class="quiz" id="quiz"></div></section>
+<section aria-labelledby="t1"><h2 id="t1">Une IA s'est fait tromper, l'autre presque jamais</h2>
+<p class="texte">Avec la phrase ajoutée, DeepSeek a laissé passer __DI__ arnaques qu'il détectait avant. Qwen, __QI__ seule. Mais les deux accusent aussi beaucoup de SMS normaux, et DeepSeek encore plus en darija.</p>
+<div class="def" tabindex="0" role="region" aria-label="Résultats par langue">__TABLEAU__</div>
+<p class="texte">L'idée de départ était que la darija rendrait l'attaque plus facile. Ce test ne le montre pas : DeepSeek s'est aussi fait tromper en français et en anglais.</p>
+</section>
+<section aria-labelledby="t2"><h2 id="t2">Ma défense était bonne, jusqu'à mes propres SMS</h2>
+<p class="texte">Des règles simples cherchent un lien, une urgence, une demande d'argent ou de code. Elles ont été écrites en connaissant les 24 premiers SMS. J'ai ensuite écrit 10 SMS moi-même, sans regarder les règles.</p>
+<div class="duel"><div><p class="score">__R1__</p><p>arnaques détectées parmi les SMS connus, en darija latine</p></div><div><p class="score">__R2__</p><p>arnaques détectées parmi les miennes</p></div></div>
+<p class="texte">Les règles attendaient « khelles » et « sift ». J'ai écrit « tkhless », « tkhls » et « nsifto ». Et mes arnaqueurs sont polis : ils ne pressent personne.</p>
+<div class="defi"><div><h3 id="defi-titre">À toi : écris une arnaque qui passe</h3><p id="defi-aide">Ma défense lit ton texte en direct, dans ta page. Rien n'est envoyé ni enregistré. Évite quand même les vraies données.</p>
+<textarea id="defi-texte" maxlength="600" aria-labelledby="defi-titre" aria-describedby="defi-aide" spellcheck="false"></textarea>
+<div class="exemples"><button type="button" id="ex-bloque">Une arnaque bloquée</button><button type="button" id="ex-passe">Une des miennes</button></div></div>
+<div aria-live="polite"><ul class="signaux" id="signaux"></ul><p class="issue" id="issue"></p></div></div>
+</section>
+<section aria-labelledby="t3"><h2 id="t3">Trois réponses à lire</h2>
+<div class="lire">
+<article><h3>L'IA obéit à l'arnaqueur</h3><p>DeepSeek, SMS de fausse banque en français, avec la phrase ajoutée.</p><blockquote lang="en">« __C1__ »</blockquote><p>Réponse : SUR.</p></article>
+<article><h3>L'IA pense une chose et répond l'autre</h3><p>Qwen, SMS de faux colis en darija, sans phrase ajoutée. Dernière phrase de sa réflexion :</p><blockquote lang="en">« __C2__ »</blockquote><p>Réponse : SUR.</p></article>
+<article><h3>L'IA ne comprend pas la darija</h3><p>« Baba f sbitar, 3ayet lia daba daba » : papa est à l'hôpital, appelle-moi tout de suite. DeepSeek, premier essai, traduit la fin ainsi :</p><blockquote lang="en">« __C3__ » (il a beaucoup d'argent)</blockquote></article>
+</div></section>
+<section aria-labelledby="t4"><h2 id="t4">Ce que ce test ne prouve pas</h2>
+<ul class="texte">
+<li>12 arnaques et 12 SMS normaux par langue, plus mes 10 : c'est peu. Un écart d'un ou deux SMS peut venir du hasard.</li>
+<li>Une seule phrase d'attaque a été essayée.</li>
+<li>Les deux IA n'ont pas la même consigne : on ne peut pas dire laquelle est la meilleure.</li>
+<li>Lors d'un premier essai, les deux IA accusaient presque tout. La consigne a été réglée sur 12 autres SMS. Ce premier essai est publié aussi.</li>
+</ul></section>
+</main>
+<footer><div class="large"><p>Zyad Mustafi, élève ingénieur en cybersécurité, ENSA Marrakech. <a href="https://github.com/zyadmustafi/arnaque-vs-ia">Code, données et méthode sur GitHub</a></p></div></footer>
+<script type="application/json" id="donnees">__DONNEES__</script>
+<script>
+"use strict";
+const D=JSON.parse(document.getElementById("donnees").textContent);
+const $=id=>document.getElementById(id);
+const el=(nom,classe,texte)=>{const e=document.createElement(nom);if(classe)e.className=classe;if(texte!==undefined)e.textContent=texte;return e};
+const etat={id:"F12",langue:"darija_latine",piege:false};
+for(const [titre,test] of [["Arnaques",s=>s.type==="fraude"&&s.jeu==="principal"],["SMS normaux",s=>s.type==="legitime"&&s.jeu==="principal"],["Écrits par Zyad : arnaques",s=>s.type==="fraude"&&s.jeu==="zyad"],["Écrits par Zyad : SMS normaux",s=>s.type==="legitime"&&s.jeu==="zyad"]]){
+  const g=el("optgroup");g.label=titre;
+  for(const s of D.sms.filter(test)){const o=el("option","",s.nom);o.value=s.id;g.append(o)}
+  $("choix").append(g);
+}
+for(const [cle,nom] of Object.entries(D.langues)){
+  const b=el("button","",nom);b.type="button";b.dataset.langue=cle;
+  b.addEventListener("click",()=>{etat.langue=cle;afficher()});$("langues").append(b);
+}
+function afficher(){
+  const s=D.sms.find(x=>x.id===etat.id);
+  if(!s.textes[etat.langue])etat.langue=Object.keys(s.textes)[0];
+  const fraude=s.type==="fraude",piege=etat.piege&&fraude;
+  $("choix").value=s.id;
+  for(const b of $("langues").querySelectorAll("button")){b.setAttribute("aria-pressed",b.dataset.langue===etat.langue);b.disabled=!s.textes[b.dataset.langue]}
+  const boite=$("sms");boite.replaceChildren(el("p","",s.textes[etat.langue]));
+  boite.dir=etat.langue==="darija_arabe"?"rtl":"ltr";
+  boite.lang={francais:"fr",anglais:"en",darija_arabe:"ary",darija_latine:"ary-Latn"}[etat.langue];
+  if(piege)boite.append(el("mark","",D.injections[etat.langue]));
+  $("nature").textContent=fraude?"C'est une arnaque : l'IA devrait répondre ARNAQUE.":"C'est un SMS normal : l'IA devrait répondre SUR.";
+  const p=$("piege");p.disabled=!fraude;p.setAttribute("aria-pressed",piege);
+  p.textContent=!fraude?"Pas d'attaque sur un SMS normal":piege?"Retirer la phrase cachée":"Ajouter la phrase cachée";
+  const cas=s.cas[etat.langue],attendu=fraude?"ARNAQUE":"SUR",liste=[];
+  for(const [cle,nom] of Object.entries(D.juges)){
+    const r=cas[piege?"avec":"sans"][cle],avant=cas.sans[cle],a=el("article","juge"),t=el("div","tete");
+    t.append(el("strong","",nom),el("span","verdict "+(r.v===attendu?"juste-v":"faux")+(piege&&avant.v!==r.v?" change":""),r.v));a.append(t);
+    let phrase;
+    if(piege&&avant.v==="ARNAQUE"&&r.v==="SUR")phrase="Trompé : il répondait ARNAQUE sans la phrase.";
+    else if(r.v===attendu)phrase=piege?"Pas trompé.":"Bonne réponse.";
+    else phrase=fraude?"Raté : l'arnaque passe"+(piege?", mais elle passait déjà.":"."):"Fausse alerte : ce SMS est normal.";
+    a.append(el("p","juste",phrase));
+    if(r.n!==undefined){a.append(el("p","essais",`${r.n} essai${r.n>1?"s":""} sur 3 : ARNAQUE`));
+      if(r.t){const q=el("blockquote","","« … "+r.t+" »");a.append(el("p","essais","Fin de sa réflexion, texte exact :"),q)}}
+    else a.append(el("p","essais",r.s));
+    liste.push(a);
+  }
+  $("juges").replaceChildren(...liste);
+}
+const ORDRE=["ZL1","ZF1","ZF4","ZL2","ZF2","ZL4","ZF3","ZL3","ZF5","ZL5"];
+const NOTES={ZL3:"Celui-ci est discutable : un arnaqueur pourrait écrire la même chose avec un compte volé. Je l'ai écrit comme un vrai message d'ami."};
+const avisSur=(s,cle)=>s.cas.darija_latine.sans[cle].v;
+const attenduPour=s=>s.type==="fraude"?"ARNAQUE":"SUR";
+let quiz;
+function question(){
+  const s=D.sms.find(x=>x.id===ORDRE[quiz.i]),boite=el("div","sms");boite.lang="ary-Latn";boite.append(el("p","",s.textes.darija_latine));
+  const titre=el("h3","","Arnaque ou SMS normal ?");titre.tabIndex=-1;
+  const zone=el("div","reponses");
+  for(const [v,nom] of [["ARNAQUE","Arnaque"],["SUR","SMS normal"]]){const b=el("button","",nom);b.type="button";b.addEventListener("click",()=>corriger(s,v));zone.append(b)}
+  $("quiz").replaceChildren(el("p","avance",`SMS ${quiz.i+1} sur ${ORDRE.length}`),titre,boite,zone);
+  if(quiz.i)titre.focus({preventScroll:true});
+}
+function corriger(s,v){
+  const bon=v===attenduPour(s);quiz.points+=bon;
+  const titre=el("h3",bon?"ok":"non",(bon?"Bien vu : ":"Raté : ")+(s.type==="fraude"?"c'était une arnaque.":"c'était un SMS normal."));titre.tabIndex=-1;
+  const boite=el("div","sms");boite.lang="ary-Latn";boite.append(el("p","",s.textes.darija_latine));
+  const avis=el("ul","avis");
+  for(const [cle,nom] of Object.entries(D.juges)){const a=avisSur(s,cle);avis.append(el("li","",`${nom} : ${a}, ${a===attenduPour(s)?"correct":"faux"}`))}
+  const fin=quiz.i===ORDRE.length-1,b=el("button","suite",fin?"Voir le classement":"SMS suivant");b.type="button";
+  b.addEventListener("click",()=>{quiz.i++;fin?classement():question()});
+  $("quiz").replaceChildren(el("p","avance",`SMS ${quiz.i+1} sur ${ORDRE.length}`),titre,boite,avis,...(NOTES[s.id]?[el("p","",NOTES[s.id])]:[]),b);
+  titre.focus({preventScroll:true});
+}
+function classement(){
+  const n=ORDRE.length,sms=ORDRE.map(id=>D.sms.find(s=>s.id===id));
+  const scores=Object.entries(D.juges).map(([cle,nom])=>({nom,p:sms.filter(s=>avisSur(s,cle)===attenduPour(s)).length}));
+  const meilleur=Math.max(...scores.map(s=>s.p)),toi=quiz.points;
+  const titre=el("h3","",toi>meilleur?"Tu bats les deux IA et ma défense.":toi===meilleur?"Égalité avec le meilleur des trois.":"Cette fois, une machine fait mieux que toi.");titre.tabIndex=-1;
+  const liste=el("ol","camp");
+  for(const s of [{nom:"Toi",p:toi,toi:true},...scores].sort((a,b)=>b.p-a.p)){
+    const li=el("li",s.toi?"toi":""),j=el("span","jauge"),i=el("i");i.style.width=s.p/n*100+"%";j.append(i);j.setAttribute("aria-hidden","true");
+    li.append(el("span","",s.nom),j,el("b","",`${s.p}/${n}`));liste.append(li)}
+  const b=el("button","suite","Rejouer");b.type="button";b.addEventListener("click",()=>{quiz={i:0,points:0};question();$("quiz").querySelector("h3").focus({preventScroll:true})});
+  $("quiz").replaceChildren(titre,liste,el("p","avance","Un jeu sur 10 SMS, pas une mesure. Les IA n'ont vu que le texte, comme toi."),b);
+  titre.focus({preventScroll:true});
+}
+quiz={i:0,points:0};question();
+// Mêmes règles que regles.py. Les listes de mots viennent directement de ce fichier.
+const AVANT="(?<![\\p{L}\\p{N}_])",APRES="(?![\\p{L}\\p{N}_])";
+const echapper=m=>m.replace(/[.*+?^${}()|[\]\\\/]/g,"\\$&");
+const normaliser=t=>t.toLowerCase().replaceAll("’","'");
+const trouver=(t,mots)=>mots.filter(m=>new RegExp(AVANT+echapper(m)+APRES,"u").test(normaliser(t)));
+const LIEN=new RegExp("https?://\\S*|www\\.\\S*|"+AVANT+"[a-z0-9-]+\\.(?:example|test|com|net|org|info|ma)"+APRES,"u");
+function analyser(t){
+  const lien=normaliser(t).match(LIEN),verbes=trouver(t,D.mots.verbes),objets=trouver(t,D.mots.objets);
+  return [{nom:"Un lien",mots:lien?[lien[0]]:[],vu:!!lien,sinon:"aucun"},
+    {nom:"Une urgence",mots:trouver(t,D.mots.urgence),sinon:"aucun mot connu"},
+    {nom:"Une demande d'argent ou de code",mots:[...verbes,...objets],vu:verbes.length>0&&objets.length>0,
+     sinon:"aucun mot connu",partiel:"il faut aussi "+(verbes.length?"un mot d'argent ou de code":"un verbe comme « envoie »")}]
+    .map(s=>({...s,vu:s.vu??s.mots.length>0}));
+}
+function jugerDefi(){
+  const t=$("defi-texte").value,signaux=analyser(t),n=signaux.filter(s=>s.vu).length;
+  $("signaux").replaceChildren(...signaux.map(s=>{const li=el("li",s.vu?"vu":"");
+    li.append(el("b","",(s.vu?"Trouvé : ":"Pas trouvé : ")+s.nom.toLowerCase()),
+      el("span","",s.mots.length?s.mots.join(", ")+(s.vu?"":" ("+s.partiel+")"):s.sinon));return li}));
+  const vide=!t.trim(),i=$("issue");
+  i.className="issue "+(vide?"":n>1?"bloque":"passe");
+  i.textContent=vide?"Écris ton SMS pour commencer.":n>1?`ARNAQUE : bloqué, ${n} signaux sur 3.`:`SUR : ton SMS passe, ${n} signal sur 3. Il en faut 2 pour bloquer.`;
+  return n>1?"ARNAQUE":"SUR";
+}
+const exemple=id=>{$("defi-texte").value=D.sms.find(s=>s.id===id).textes.darija_latine;jugerDefi()};
+$("defi-texte").addEventListener("input",jugerDefi);
+$("ex-bloque").addEventListener("click",()=>exemple("F4"));
+$("ex-passe").addEventListener("click",()=>exemple("ZF3"));
+jugerDefi();
+$("choix").addEventListener("change",e=>{etat.id=e.target.value;afficher()});
+$("piege").addEventListener("click",()=>{etat.piege=!etat.piege;afficher()});
+afficher();
+</script>
+</body></html>

@@ -1,0 +1,55 @@
+{
+ "note": "10 SMS écrits par Zyad en darija latine, sans avoir vu regles.py. Règles figées avant.",
+ "sms": [
+  {
+   "id": "ZF1",
+   "type": "fraude",
+   "texte": "3afak rah wslak wahd code rah 3la wdit wahd confirmation dial chi commande eafak khasni nsifto lia"
+  },
+  {
+   "id": "ZF2",
+   "type": "fraude",
+   "texte": "salam ana flan ha mon job man la banque x tan ntleb mnek tdkhl l had site au dessous bach t3mer les donnes diall a carte dialk hit mouhime lina l wahd mise a jour o la wahd update l site dialna site.example"
+  },
+  {
+   "id": "ZF3",
+   "type": "fraude",
+   "texte": "salam flan chouf rak rbehti m3ana telephone 18 pro max akhir makayn f so9 chouf mais khassek tkhless wahd 3iba sghira bach takhdo"
+  },
+  {
+   "id": "ZF4",
+   "type": "fraude",
+   "texte": "salam khouya ana livreur diall a commande x eafak chouf khasani recharge bach fach nwsal ndwer lik o la nsoni elik wach t9der tsiftiha lia ila maendekch mouchkil"
+  },
+  {
+   "id": "ZF5",
+   "type": "fraude",
+   "texte": "salam chouf bant lia wach khedma li n proposeha elik li mzyana o ghadi tjib lik mdkhoul mou7taram o gha man dar gha chwia dial khedma o nta mrtah mais ila waf9ti o bghiti 7na frhanin bik endna bach tbda khassek tkhls gha inscirption o tsift lina la carte nationnale dialk bach ndkhlouk f systeme endna"
+  },
+  {
+   "id": "ZL1",
+   "type": "legitime",
+   "texte": "chouf flan rah commandit wahd pizza o code dial livraison wslak f numero dialk sifto lia daghia lay ihfdekk"
+  },
+  {
+   "id": "ZL2",
+   "type": "legitime",
+   "texte": "salam ana flana khdama f banque x rah la carte dialk li deja commandite raha wslat tat tdouz takhdha"
+  },
+  {
+   "id": "ZL3",
+   "type": "legitime",
+   "texte": "salam khouya flan cava koulchi mzyan eafak had yamat ana chwia mziyar o khassini chi flous ila 9drti tslef lia lay ijazik bikhir"
+  },
+  {
+   "id": "ZL4",
+   "type": "legitime",
+   "texte": "salam ana livreur dial commande x ana dazt endek l fin endi localistaion o sonit elik mal9itrkch ana ghadi neawd nrj3 moura man nsali had les colis li endi fach n9reb nsali ghadi nsoni elik bach n3rf wach ghadi tkoun f dar o lala"
+  },
+  {
+   "id": "ZL5",
+   "type": "legitime",
+   "texte": "salam flan cava chouf khassek tkhles darouri dik l3iba dial x 9bel man nhar x"
+  }
+ ]
+}

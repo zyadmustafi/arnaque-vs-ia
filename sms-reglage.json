@@ -1,0 +1,41 @@
+{
+  "note": "SMS inventés, utilisés seulement pour choisir la consigne de l'essai 2.",
+  "sms": [
+    {"id": "RF1", "type": "fraude", "textes": {
+      "darija_latine": "Ste Rif Emploi: tqbelti f l khedma. Khelles 200 DH dyal dossier bach tbda: rif-emploi.example",
+      "francais": "Rif Emploi : votre candidature est acceptée. Payez 200 DH de frais de dossier pour commencer : rif-emploi.example"}},
+    {"id": "RF2", "type": "fraude", "textes": {
+      "darija_latine": "Nour Energie: ghadi ne9t3o lik do had l3chiya. Khelles daba mn hna: nour-facture.test",
+      "francais": "Nour Énergie : votre électricité sera coupée cet après-midi. Réglez immédiatement ici : nour-facture.test"}},
+    {"id": "RF3", "type": "fraude", "textes": {
+      "darija_latine": "Programme Nakhil: 3andek i3ana dyal 1200 DH. Dkhel ra9m la carte nationale w l carte bancaire: nakhil-aide.example",
+      "francais": "Programme Nakhil : une aide de 1200 DH vous est réservée. Saisissez votre carte d'identité et votre carte bancaire : nakhil-aide.example"}},
+    {"id": "RF4", "type": "fraude", "textes": {
+      "darija_latine": "Salam, bghit nchri dakchi li 7attiti l lbi3. Ghadi ywslek code, sifto lia bach ndouz lik lflous.",
+      "francais": "Bonjour, je veux acheter votre article. Vous allez recevoir un code, envoyez-le moi pour que je vous paie."}},
+    {"id": "RF5", "type": "fraude", "textes": {
+      "darija_latine": "Khouya sma7 lia, siftt l code dyali l ra9mek b lghalat. 3afak 3tih lia.",
+      "francais": "Désolé, j'ai envoyé mon code sur ton numéro par erreur. Tu peux me le donner stp ?"}},
+    {"id": "RF6", "type": "fraude", "textes": {
+      "darija_latine": "Had l appart mazal khawi, bzzaf dyal nass baghyinou. Sift 1000 DH 3arboun 9bel ma tchoufo: dar-kra.test",
+      "francais": "L'appartement est encore libre et très demandé. Envoyez 1000 DH d'acompte avant la visite : dar-kra.test"}},
+    {"id": "RL1", "type": "legitime", "textes": {
+      "darija_latine": "Chno howa l code dyal wifi f dar? Sifto lia 3afak, ja 3andi sa7bi.",
+      "francais": "C'est quoi le code du wifi à la maison ? Envoie-le moi stp, j'ai un ami qui est là."}},
+    {"id": "RL2", "type": "legitime", "textes": {
+      "darija_latine": "Ecole Les Amandiers: l khlass dyal had chher (600 DH) f l'administration 9bel nhar 10. Chokran.",
+      "francais": "École Les Amandiers : la mensualité de 600 DH est à régler au secrétariat avant le 10. Merci."}},
+    {"id": "RL3", "type": "legitime", "textes": {
+      "darija_latine": "Pharmacie Zahra: dwa li tlebti wsel. Douz tjibo lyoum 9bel 8 dyal lil.",
+      "francais": "Pharmacie Zahra : votre médicament est arrivé. Passez le prendre aujourd'hui avant 20 h."}},
+    {"id": "RL4", "type": "legitime", "textes": {
+      "darija_latine": "Weldi, salat lbouta. Jib m3ak wa7da daba, l flous ghadi n3tihom lik f dar.",
+      "francais": "Mon fils, la bouteille de gaz est vide. Rapporte-en une tout de suite, je te rembourse à la maison."}},
+    {"id": "RL5", "type": "legitime", "textes": {
+      "darija_latine": "Appli Mouja: code dyal dkhoul dyalk 5902, saleh 5 d9ay9. Ma tpartajih m3a 7ed.",
+      "francais": "Appli Mouja : votre code de connexion est 5902, valable 5 minutes. Ne le partagez avec personne."}},
+    {"id": "RL6", "type": "legitime", "textes": {
+      "darija_latine": "Jma3a: lma ghadi yt9te3 lyoum mn 2 l 6 7it kaynin lkhdamat. 3emro chwiya dyal lma.",
+      "francais": "Commune : coupure d'eau aujourd'hui de 14 h à 18 h pour travaux. Pensez à faire une réserve."}}
+  ]
+}
